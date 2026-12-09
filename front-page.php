@@ -197,7 +197,7 @@ $renderSponsorLogo = function ($sponsor, $class = 'lg') use ($backgroundStyle) {
     <?php $teamPhotoUrl = ava_getOption('liga_team_foto'); ?>
     <?php if ($teamPhotoUrl): ?>
     <div class="card team-photo">
-      <h3><?php ava_e('1 Mannschaft Bild'); ?></h3>
+      <h3><?php ava_e('1 Mannschaft'); ?></h3>
       <div class="team-photo-image" role="img" aria-label="<?php echo esc_attr(ava_t('1 Mannschaft Bild')); ?>"
            style="background-image:url(<?php echo esc_url($teamPhotoUrl); ?>)"></div>
     </div>

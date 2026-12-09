@@ -15,6 +15,9 @@ if (!defined('ABSPATH')) exit;
  */
 function ava_getThemeSettingFields() {
     return [
+        // --- Allgemein ---
+        'club_logo'   => ['Vereinslogo (Header und Footer)', 'media', ava_getAssetUrl('img/logo.webp'), 'Allgemein'],
+
         // --- Startseite: Hero ---
         'hero_geo'    => ['Zeile über der Überschrift', 'text', 'Alzenau - Franken - Bayern', 'Startseite: Hero'],
         'hero_l1'     => ['Überschrift Zeile 1', 'text', 'Seit 1899.', 'Startseite: Hero'],

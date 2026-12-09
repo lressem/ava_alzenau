@@ -38,6 +38,7 @@ function ava_nav_fallback() {
         'liga'      => 'Liga',
         'training'  => 'Training',
         'verein'    => 'Verein',
+        AVA_BESIDE_MAT_SLUG => 'Neben der Matte',
         'mitmachen' => 'Mitmachen',
         'kontakt'   => 'Standort & Kontakt',
         'partner'   => 'Partner',
@@ -45,7 +46,8 @@ function ava_nav_fallback() {
 
     echo '<ul>';
     foreach ($items as $anchor => $label) {
-        echo '<li><a href="' . esc_url(ava_getHomeUrl('#' . $anchor)) . '">' . esc_html(ava_t($label)) . '</a></li>';
+        $url = $anchor === AVA_BESIDE_MAT_SLUG ? ava_getBesideMatPageUrl() : ava_getHomeUrl('#' . $anchor);
+        echo '<li><a href="' . esc_url($url) . '">' . esc_html(ava_t($label)) . '</a></li>';
     }
     echo '</ul>';
 }

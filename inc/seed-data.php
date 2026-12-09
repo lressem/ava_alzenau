@@ -4,6 +4,8 @@
  */
 if (!defined('ABSPATH')) exit;
 
+define('AVA_BESIDE_MAT_SLUG', 'neben-der-matte');
+
 add_action('after_switch_theme', 'ava_seedDemoData');
 
 /**
@@ -94,4 +96,48 @@ function ava_seedDemoData() {
     }
 
     update_option('ava_seeded', 1);
+}
+
+add_action('init', 'ava_createBesideTheMatPage');
+
+/**
+ * Creates the editable "Neben der Matte" page once, with an example text and image.
+ * Runs once ('ava_beside_mat_page_created' flag), so a page the admin deletes stays deleted.
+ */
+function ava_createBesideTheMatPage() {
+    if (get_option('ava_beside_mat_page_created')) return;
+    update_option('ava_beside_mat_page_created', 1);
+
+    if (get_page_by_path(AVA_BESIDE_MAT_SLUG)) return;
+
+    $imageUrl = esc_url_raw(ava_getAssetUrl('img/team.webp'));
+    $text     = 'Beispieltext: Hier erzählen wir, was bei uns neben der Matte passiert. Gemeinsame Ausflüge, Zeltlager, Feiern und Helfereinsätze gehören genauso zum Vereinsleben wie das Training. Dieser Text und das Bild lassen sich im WordPress-Editor jederzeit ändern.';
+
+    // Block markup: text on the left, picture on the right.
+    $content = '<!-- wp:media-text {"mediaPosition":"right","mediaType":"image","mediaLink":"' . $imageUrl . '"} -->'
+        . '<div class="wp-block-media-text has-media-on-the-right is-stacked-on-mobile">'
+        . '<div class="wp-block-media-text__content"><!-- wp:paragraph --><p>' . esc_html($text) . '</p><!-- /wp:paragraph --></div>'
+        . '<figure class="wp-block-media-text__media"><img src="' . $imageUrl . '" alt=""/></figure>'
+        . '</div><!-- /wp:media-text -->';
+
+    wp_insert_post([
+        'post_type'    => 'page',
+        'post_title'   => 'Neben der Matte',
+        'post_name'    => AVA_BESIDE_MAT_SLUG,
+        'post_status'  => 'publish',
+        'post_content' => $content,
+    ]);
+}
+
+/**
+ * URL of the "Neben der Matte" page in the current language.
+ *
+ * @return string
+ */
+function ava_getBesideMatPageUrl() {
+    $page = get_page_by_path(AVA_BESIDE_MAT_SLUG);
+    if (!$page) return home_url('/' . AVA_BESIDE_MAT_SLUG . '/');
+
+    $translatedId = function_exists('pll_get_post') ? pll_get_post($page->ID) : 0;
+    return get_permalink($translatedId ?: $page->ID);
 }

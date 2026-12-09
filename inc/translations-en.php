@@ -130,6 +130,7 @@ return [
     'Die Chronik unseres Vereins findest du %s.' => 'You can find our club\'s chronicle %s.',
     'Telefon (geschäftlich)'          => 'Phone (business)',
     'Telefon (Training)'              => 'Phone (training)',
+    'Neben der Matte'                 => 'Beside the Mat',
     'hier'                            => 'here',
     '1 Mannschaft: Tabelle & Ergebnisse auf liga-db.de' => '1st team: standings & results on liga-db.de',
     'Jugend: Tabelle & Ergebnisse auf liga-db.de' => 'Youth team: standings & results on liga-db.de',

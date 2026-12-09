@@ -1253,3 +1253,11 @@ h3,
 .chronicle-link:hover {
   color: var(--on-hover-purple);
 }
+
+.entry .wp-block-media-text {
+  gap: 32px;
+  margin: 32px 0;
+}
+.entry .wp-block-media-text__media img {
+  border-radius: 12px;
+}

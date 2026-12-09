@@ -34,6 +34,9 @@ function ava_getThemeSettingFields() {
 
         // --- Liga ---
         'liga_titel' => ['Titel der Tabelle', 'text', 'Tabelle (Oberliga)', 'Liga'],
+        'liga_link_aktive_text' => ['Linktext Aktive', 'text', 'Aktive: Tabelle & Ergebnisse auf liga-db.de', 'Liga'],
+        'liga_link_jugend_text' => ['Linktext Jugend', 'text', 'Jugend: Tabelle & Ergebnisse auf liga-db.de', 'Liga'],
+        'liga_team_foto_titel' => ['Titel des Mannschaftsbilds', 'text', '1 Mannschaft', 'Liga'],
         'liga_team_foto' => ['Bild der 1. Mannschaft', 'media', '', 'Liga'],
 
         // --- Training ---

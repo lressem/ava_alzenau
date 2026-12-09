@@ -126,7 +126,7 @@ return [
     'Zurück'                          => 'Previous',
     'Weiter'                          => 'Next',
     'Allgemeine Links'                => 'General links',
-    '1 Mannschaft Bild'               => '1st team photo',
+    '1 Mannschaft'                    => '1st team',
     'Aktive: Tabelle & Ergebnisse auf liga-db.de' => 'Senior team: standings & results on liga-db.de',
     'Jugend: Tabelle & Ergebnisse auf liga-db.de' => 'Youth team: standings & results on liga-db.de',
     'Alle anzeigen'                   => 'Show all',

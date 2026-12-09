@@ -37,8 +37,11 @@ $renderSponsorLogo = function ($sponsor, $class = 'lg') use ($backgroundStyle) {
     $link     = ava_getMeta($sponsor->ID, 'link');
 
     if ($imageUrl) {
+        // Formats that normally have transparency are fitted to the card height; opaque photos fill the card (cropped, centered).
+        $extension = strtolower(pathinfo(parse_url($imageUrl, PHP_URL_PATH) ?: '', PATHINFO_EXTENSION));
+        $size      = in_array($extension, ['png', 'svg', 'gif'], true) ? 'auto 100%' : 'cover';
         $html = '<div class="' . $class . '" role="img" aria-label="' . esc_attr($sponsor->post_title) . '"'
-            . ' style="' . $backgroundStyle($imageUrl, 'contain') . '"></div>';
+            . ' style="' . $backgroundStyle($imageUrl, $size) . '"></div>';
     } else {
         $html = '<div class="logo-ph">' . esc_html($sponsor->post_title) . '</div>';
     }

@@ -1269,3 +1269,7 @@ h3,
 .beside-mat-link a:hover {
   color: var(--gold);
 }
+
+.house-rules-link {
+  font-size: 16px;
+}

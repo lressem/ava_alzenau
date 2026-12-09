@@ -401,7 +401,7 @@ $renderSponsorLogo = function ($sponsor, $class = 'lg') use ($backgroundStyle) {
   $houseRulesUrl  = ava_getOption('house_rules_pdf');
   $plansNote      = ava_getOption('plans_note');
   if ($houseRulesUrl) {
-      $houseRulesLink = '<a class="chronicle-link" href="' . esc_url($houseRulesUrl) . '" target="_blank" rel="noopener">' . esc_html($houseRulesText) . '</a>';
+      $houseRulesLink = '<a class="chronicle-link house-rules-link" href="' . esc_url($houseRulesUrl) . '" target="_blank" rel="noopener">' . esc_html($houseRulesText) . '</a>';
       $plansNoteHtml  = sprintf(esc_html($plansNote), $houseRulesLink);
   } else {
       $plansNoteHtml  = esc_html(sprintf($plansNote, $houseRulesText));

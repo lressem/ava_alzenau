@@ -126,6 +126,8 @@ return [
     'Zurück'                          => 'Previous',
     'Weiter'                          => 'Next',
     'Allgemeine Links'                => 'General links',
+    'Besuche den Krämerei Shop für Fanartikel und Kleidung' => 'Visit the Krämerei Shop for fan merchandise and clothing',
+    'Platzhaltertext: Hier folgt eine kurze Beschreibung des Shops.' => 'Placeholder text: a short description of the shop will follow here.',
     '1 Mannschaft'                    => '1st team',
     'Die Chronik unseres Vereins findest du %s.' => 'You can find our club\'s chronicle %s.',
     'Telefon (geschäftlich)'          => 'Phone (business)',

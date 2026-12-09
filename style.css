@@ -1273,3 +1273,12 @@ h3,
 .house-rules-link {
   font-size: 16px;
 }
+
+.shop-button {
+  padding: 8px 20px;
+}
+.shop-button img {
+  display: block;
+  height: 48px;
+  width: auto;
+}

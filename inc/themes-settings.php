@@ -87,6 +87,10 @@ function ava_getThemeSettingFields() {
         // --- Partner / Sponsoring ---
         'sp_titel' => ['Sponsoring Überschrift', 'text', 'Interessiert an reichweitenstarken Werbeflächen?', 'Partner'],
         'sp_text'  => ['Sponsoring Text', 'text', 'Bei Interesse an einem Sponsoring melden Sie sich gerne jederzeit bei uns.', 'Partner'],
+        'shop_titel' => ['Shop-Karte: Überschrift', 'text', 'Besuche den Krämerei Shop für Fanartikel und Kleidung', 'Partner'],
+        'shop_text'  => ['Shop-Karte: Text', 'text', 'Platzhaltertext: Hier folgt eine kurze Beschreibung des Shops.', 'Partner'],
+        'shop_url'   => ['Shop-Karte: Link', 'url', 'https://www.die-kraemerei.de', 'Partner'],
+        'shop_icon'  => ['Shop-Karte: Button-Symbol', 'media', ava_getAssetUrl('img/logo-kraemerei.png'), 'Partner'],
 
         // --- Allgemeine Links ---
         'links_titel' => ['Überschrift Allgemeine Links', 'text', 'Allgemeine Links', 'Partner'],

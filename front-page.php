@@ -516,6 +516,17 @@ $renderSponsorLogo = function ($sponsor, $class = 'lg') use ($backgroundStyle) {
     </div>
     <a class="btn" href="#kontakt"><?php ava_e('Sponsor werden'); ?></a>
   </div>
+
+  <div class="card sp-cta shop-cta">
+    <div>
+      <h3><?php echo esc_html(ava_getOption('shop_titel')); ?></h3>
+      <p><?php echo esc_html(ava_getOption('shop_text')); ?></p>
+    </div>
+    <a class="btn shop-button" href="<?php echo esc_url(ava_getOption('shop_url')); ?>" target="_blank" rel="noopener"
+       aria-label="<?php echo esc_attr(ava_getOption('shop_titel')); ?>">
+      <img src="<?php echo esc_url(ava_getOption('shop_icon')); ?>" alt="">
+    </a>
+  </div>
 </div></section>
 
 <?php $webLinks = ava_getPosts('weblink'); ?>

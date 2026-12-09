@@ -125,6 +125,8 @@ return [
     'Sponsor werden'                  => 'Become a sponsor',
     'Zurück'                          => 'Previous',
     'Weiter'                          => 'Next',
+    'Alle anzeigen'                   => 'Show all',
+    'Weniger anzeigen'                => 'Show less',
 
     // --- Default values of the theme settings (Vereinsdaten) ---
     'Alzenau - Franken - Bayern'      => 'Alzenau - Franconia - Bavaria',

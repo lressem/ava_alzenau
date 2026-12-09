@@ -20,15 +20,13 @@ function ava_getContentTypes() {
     $weekDayOptions = array_combine(ava_getWeekDays(), ava_getWeekDays());
 
     return [
-        // Sponsor logos (top bar) and partner section.
+        // Sponsor and partner logos.
         'sponsor' => [
             'n' => ['Sponsor', 'Sponsoren'],
             'i' => 'dashicons-heart',
             's' => ['title', 'thumbnail', 'page-attributes'],
             'f' => [
                 'link'       => ['Link (URL)', 'url'],
-                'untertitel' => ['Untertitel (nur Bereich Partner)', 'text'],
-                'gruppe'     => ['Anzeige', 'select', ['leiste' => 'Logoleiste oben', 'partner' => 'Bereich Partner']],
             ],
         ],
         // Weekly training slot.

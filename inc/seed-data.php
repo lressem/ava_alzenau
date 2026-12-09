@@ -24,16 +24,16 @@ function ava_seedDemoData() {
         ]);
     };
 
-    // Sponsors shown in the logo bar.
+    // Sponsors with logos.
     $logoBarSponsors = ['Vita Sports', 'Hofladen Erdbeer Ranch', 'David Stelter KFZ', 'Kost Bar', 'Gasthaus Krone', 'Stadtwerke Alzenau', 'Sponsor 7'];
     foreach ($logoBarSponsors as $index => $name) {
-        $createPost('sponsor', $name, ['gruppe' => 'leiste', '_demo' => 'logos/logo-' . ($index + 1) . '.webp'], $index);
+        $createPost('sponsor', $name, ['_demo' => 'logos/logo-' . ($index + 1) . '.webp'], $index);
     }
 
-    // Partners: [name, subtitle].
+    // Sponsors without a logo yet: [name, unused].
     $partners = [['Hessischer Ringer-Verband', 'Landesverband'], ['Deutscher Ringer-Bund', 'Bundesverband'], ['Sponsoren', 'Unternehmen']];
     foreach ($partners as $index => $partner) {
-        $createPost('sponsor', $partner[0], ['gruppe' => 'partner', 'untertitel' => $partner[1]], 10 + $index);
+        $createPost('sponsor', $partner[0], [], 10 + $index);
     }
 
     // Training slots: [title, weekday, from, to, coaches].

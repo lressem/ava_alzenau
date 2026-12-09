@@ -319,7 +319,7 @@ $renderSponsorLogo = function ($sponsor, $class = 'lg') use ($backgroundStyle) {
     <?php if ($chronicleUrl): ?>
     <p>
       <?php
-      $chronicleLink = '<a href="' . esc_url($chronicleUrl) . '" target="_blank" rel="noopener">' . esc_html(ava_t('hier')) . '</a>';
+      $chronicleLink = '<a class="chronicle-link" href="' . esc_url($chronicleUrl) . '" target="_blank" rel="noopener">' . esc_html(ava_t('hier')) . '</a>';
       echo sprintf(esc_html(ava_t('Die Chronik unseres Vereins findest du %s.')), $chronicleLink);
       ?>
     </p>

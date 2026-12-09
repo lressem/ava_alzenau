@@ -1246,3 +1246,10 @@ h3,
 #links {
   padding-top: 44px;
 }
+
+.chronicle-link {
+  color: var(--gold);
+}
+.chronicle-link:hover {
+  color: var(--on-hover-purple);
+}

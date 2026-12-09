@@ -315,6 +315,15 @@ $renderSponsorLogo = function ($sponsor, $class = 'lg') use ($backgroundStyle) {
     <h2><?php ava_e('Unser Verein'); ?></h2>
     <p><?php echo esc_html(ava_getOption('verein_p1')); ?></p>
     <p><?php echo esc_html(ava_getOption('verein_p2')); ?></p>
+    <?php $chronicleUrl = ava_getOption('verein_chronik_pdf'); ?>
+    <?php if ($chronicleUrl): ?>
+    <p>
+      <?php
+      $chronicleLink = '<a href="' . esc_url($chronicleUrl) . '" target="_blank" rel="noopener">' . esc_html(ava_t('hier')) . '</a>';
+      echo sprintf(esc_html(ava_t('Die Chronik unseres Vereins findest du %s.')), $chronicleLink);
+      ?>
+    </p>
+    <?php endif; ?>
 
     <div class="stats">
       <?php foreach ([1, 2, 3, 4] as $n): ?>

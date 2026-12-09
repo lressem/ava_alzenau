@@ -46,6 +46,7 @@ function ava_getThemeSettingFields() {
         // --- Verein (z* = Kennzahlen mit Beschriftung "l", v* = Vorstand mit Rolle "r") ---
         'verein_p1' => ['Text Absatz 1', 'textarea', 'Seit über einem Jahrhundert steht die Athleten-Vereinigung Alzenau 1899 e.V. für fairen Kampfsport, diszipliniertes Training und eine unschlagbare Gemeinschaft. Gegründet 1899, haben wir Generationen von Athleten geformt, von kleinen Bambinis bis hin zu Bundesliga-Athleten.', 'Verein'],
         'verein_p2' => ['Text Absatz 2', 'textarea', 'Unsere Philosophie verbindet klassisches Freistil- und Griechisch-Römisch-Ringen mit modernem Athletiktraining. Doch der sportliche Erfolg ist nur die halbe Medaille: Respekt, Teamgeist und die Förderung der Jugend stehen bei uns an erster Stelle.', 'Verein'],
+        'verein_chronik_pdf' => ['Vereinschronik (PDF)', 'media', '', 'Verein'],
         'z1'  => ['Zahl 1', 'text', '320+', 'Verein'],
         'z1l' => ['Beschriftung 1', 'text', 'Mitglieder', 'Verein'],
         'z2'  => ['Zahl 2', 'text', '1899', 'Verein'],

@@ -127,6 +127,8 @@ return [
     'Weiter'                          => 'Next',
     'Allgemeine Links'                => 'General links',
     '1 Mannschaft'                    => '1st team',
+    'Die Chronik unseres Vereins findest du %s.' => 'You can find our club\'s chronicle %s.',
+    'hier'                            => 'here',
     '1 Mannschaft: Tabelle & Ergebnisse auf liga-db.de' => '1st team: standings & results on liga-db.de',
     'Jugend: Tabelle & Ergebnisse auf liga-db.de' => 'Youth team: standings & results on liga-db.de',
     'Alle anzeigen'                   => 'Show all',

@@ -1274,6 +1274,11 @@ h3,
   font-size: 16px;
 }
 
+.sp-cta .btn {
+  box-sizing: border-box;
+  width: 200px;
+  text-align: center;
+}
 .shop-button {
   padding: 8px 20px;
 }

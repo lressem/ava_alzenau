@@ -37,11 +37,8 @@ $renderSponsorLogo = function ($sponsor, $class = 'lg') use ($backgroundStyle) {
     $link     = ava_getMeta($sponsor->ID, 'link');
 
     if ($imageUrl) {
-        // Formats that normally have transparency are fitted to the card height; opaque photos fill the card (cropped, centered).
-        $extension = strtolower(pathinfo(parse_url($imageUrl, PHP_URL_PATH) ?: '', PATHINFO_EXTENSION));
-        $size      = in_array($extension, ['png', 'svg', 'gif'], true) ? 'auto 100%' : 'cover';
         $html = '<div class="' . $class . '" role="img" aria-label="' . esc_attr($sponsor->post_title) . '"'
-            . ' style="' . $backgroundStyle($imageUrl, $size) . '"></div>';
+            . ' style="' . $backgroundStyle($imageUrl, 'contain') . '"></div>';
     } else {
         $html = '<div class="logo-ph">' . esc_html($sponsor->post_title) . '</div>';
     }
@@ -467,5 +464,43 @@ $renderSponsorLogo = function ($sponsor, $class = 'lg') use ($backgroundStyle) {
   </div>
 </div></section>
 
+<?php $webLinks = ava_getPosts('weblink'); ?>
+<?php if ($webLinks): ?>
+<section id="links"><div class="wrap">
+  <h2><?php echo esc_html(ava_getOption('links_titel')); ?></h2>
+  <div class="carousel link-carousel">
+    <button type="button" class="car-btn prev" aria-label="<?php echo esc_attr(ava_t('Zurück')); ?>">&#8249;</button>
+    <div class="car-track">
+      <?php foreach ($webLinks as $webLink): ?>
+      <div class="sp-item"><?php echo $renderSponsorLogo($webLink); ?></div>
+      <?php endforeach; ?>
+    </div>
+    <button type="button" class="car-btn next" aria-label="<?php echo esc_attr(ava_t('Weiter')); ?>">&#8250;</button>
+  </div>
+  <script>
+  // Link carousel: arrows scroll one card at a time and are hidden when everything fits.
+  document.querySelectorAll('.carousel').forEach(function (carousel) {
+    var track = carousel.querySelector('.car-track');
+    var prev = carousel.querySelector('.prev');
+    var next = carousel.querySelector('.next');
+
+    function step() {
+      var item = track.firstElementChild;
+      return item ? item.offsetWidth + parseFloat(getComputedStyle(track).columnGap || 0) : track.clientWidth;
+    }
+    function update() {
+      carousel.classList.toggle('has-overflow', track.scrollWidth > track.clientWidth + 1);
+      prev.disabled = track.scrollLeft <= 1;
+      next.disabled = track.scrollLeft + track.clientWidth >= track.scrollWidth - 1;
+    }
+    prev.addEventListener('click', function () { track.scrollBy({ left: -step(), behavior: 'smooth' }); });
+    next.addEventListener('click', function () { track.scrollBy({ left: step(), behavior: 'smooth' }); });
+    track.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update);
+    update();
+  });
+  </script>
+</div></section>
+<?php endif; ?>
 </main>
 <?php get_footer();

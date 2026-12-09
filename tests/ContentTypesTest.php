@@ -7,7 +7,7 @@ class ContentTypesTest extends TestCase {
 
     public function testAllExpectedTypesExist() {
         $this->assertSame(
-            ['sponsor', 'training', 'trainer', 'mitgliedschaft'],
+            ['sponsor', 'weblink', 'training', 'trainer', 'mitgliedschaft'],
             array_keys(ava_getContentTypes())
         );
     }

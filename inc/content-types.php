@@ -29,6 +29,15 @@ function ava_getContentTypes() {
                 'link'       => ['Link (URL)', 'url'],
             ],
         ],
+        // General links: carousel cards that open external sites.
+        'weblink' => [
+            'n' => ['Allgemeiner Link', 'Allgemeine Links'],
+            'i' => 'dashicons-admin-links',
+            's' => ['title', 'thumbnail', 'page-attributes'],
+            'f' => [
+                'link' => ['Link (URL)', 'url'],
+            ],
+        ],
         // Weekly training slot.
         'training' => [
             'n' => ['Trainingseinheit', 'Training'],

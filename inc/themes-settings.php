@@ -77,6 +77,9 @@ function ava_getThemeSettingFields() {
         'sp_titel' => ['Sponsoring Überschrift', 'text', 'Interessiert an reichweitenstarken Werbeflächen?', 'Partner'],
         'sp_text'  => ['Sponsoring Text', 'text', 'Bei Interesse an einem Sponsoring melden Sie sich gerne jederzeit bei uns.', 'Partner'],
 
+        // --- Allgemeine Links ---
+        'links_titel' => ['Überschrift Allgemeine Links', 'text', 'Allgemeine Links', 'Partner'],
+
         // --- Footer ---
         'copy' => ['Copyright-Zeile', 'text', '© 2026 Ringer Verein Alzenau e.V. Alle Rechte vorbehalten.', 'Footer'],
     ];

@@ -125,6 +125,7 @@ return [
     'Sponsor werden'                  => 'Become a sponsor',
     'Zurück'                          => 'Previous',
     'Weiter'                          => 'Next',
+    'Allgemeine Links'                => 'General links',
     'Alle anzeigen'                   => 'Show all',
     'Weniger anzeigen'                => 'Show less',
 

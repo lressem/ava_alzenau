@@ -3,6 +3,7 @@
 <wpml-config>
     <custom-types>
         <custom-type translate="1">sponsor</custom-type>
+        <custom-type translate="1">weblink</custom-type>
         <custom-type translate="1">training</custom-type>
         <custom-type translate="1">trainer</custom-type>
         <custom-type translate="1">mitgliedschaft</custom-type>

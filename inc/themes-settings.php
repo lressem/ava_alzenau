@@ -34,6 +34,7 @@ function ava_getThemeSettingFields() {
 
         // --- Liga ---
         'liga_titel' => ['Titel der Tabelle', 'text', 'Tabelle (Oberliga)', 'Liga'],
+        'liga_team_foto' => ['Bild der 1. Mannschaft', 'media', '', 'Liga'],
 
         // --- Training ---
         'trainingsort'     => ['Trainingsort', 'text', 'Trainingsort: Prischoßhalle, Prischoßstraße 42, 63755 Alzenau.', 'Training'],

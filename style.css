@@ -401,6 +401,31 @@ nav a.on {
 .tbl {
   overflow-x: auto;
 }
+.liga-links,
+.team-photo {
+  grid-column: 1 / -1;
+}
+.liga-links {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.liga-links a {
+  font: 600 18px var(--body);
+  color: var(--gold);
+}
+.liga-links a:hover {
+  color: var(--on-hover-purple);
+}
+.team-photo {
+  display: flex;
+  flex-direction: column;
+}
+.team-photo-image {
+  flex: 1;
+  min-height: 0;
+  background: center / auto 100% no-repeat;
+}
 table {
   width: 100%;
   border-collapse: collapse;

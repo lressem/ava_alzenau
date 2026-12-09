@@ -188,8 +188,36 @@ $renderSponsorLogo = function ($sponsor, $class = 'lg') use ($backgroundStyle) {
       <?php endif; ?>
     </div>
 
+    <?php $ligaDbLinks = ava_getLigaDbTeamLinks(); ?>
+    <div class="card liga-links">
+      <a href="<?php echo esc_url($ligaDbLinks['senior']); ?>" target="_blank" rel="noopener"><?php ava_e('Aktive: Tabelle & Ergebnisse auf liga-db.de'); ?></a>
+      <a href="<?php echo esc_url($ligaDbLinks['youth']); ?>" target="_blank" rel="noopener"><?php ava_e('Jugend: Tabelle & Ergebnisse auf liga-db.de'); ?></a>
+    </div>
+
+    <?php $teamPhotoUrl = ava_getOption('liga_team_foto'); ?>
+    <?php if ($teamPhotoUrl): ?>
+    <div class="card team-photo">
+      <h3><?php ava_e('1 Mannschaft Bild'); ?></h3>
+      <div class="team-photo-image" role="img" aria-label="<?php echo esc_attr(ava_t('1 Mannschaft Bild')); ?>"
+           style="background-image:url(<?php echo esc_url($teamPhotoUrl); ?>)"></div>
+    </div>
+    <?php endif; ?>
+
   </div>
   <script>
+  // The team photo card is as tall as the standings card.
+  (function () {
+    var standingsCard = document.querySelector('.liga .tbl');
+    var photoCard = document.querySelector('.liga .team-photo');
+    if (!standingsCard || !photoCard) return;
+
+    function matchPhotoCardHeight() {
+      photoCard.style.height = standingsCard.offsetHeight + 'px';
+    }
+    window.addEventListener('resize', matchPhotoCardHeight);
+    matchPhotoCardHeight();
+  })();
+  </script>
   // Next match: both team names get the same font size, small enough that the longer name fits on one line.
   (function () {
     var minFontSize = 12;

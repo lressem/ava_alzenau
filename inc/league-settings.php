@@ -17,6 +17,7 @@ if (!defined('ABSPATH')) exit;
 function ava_getLeagueSettingFields() {
     $tableSection = 'Tabelle: GET api/ErgebnisTabelle';
     $matchSection = 'Kampftage: GET api/TeamMatches';
+    $linkSection  = 'Links zu liga-db.de (Startseite)';
 
     return [
         'saison_liga_id' => ['saisonLigaId (Pflicht)', 'number', '1257', 'ID der Liga. Steht in der Adresse bei liga-db.de, z. B. https://www.liga-db.de/ligen/1257. Gilt auch für die Kampftage.', $tableSection],
@@ -27,6 +28,12 @@ function ava_getLeagueSettingFields() {
         'logischer_kampftag' => ['logischerKampftag (optional)', 'number', '', 'Nur Begegnungen dieses logischen Kampftags (Spieltag-Nummer 1, 2, ...). Leer = alle. Gleicher Hinweis wie bei kampftag.', $matchSection],
 
         'eigene_org_id'  => ['Eigener Verein: OrgID (nur Anzeige)', 'number', '2221', 'Die Tabellenzeile mit dieser OrgID wird hervorgehoben; bei Heimkämpfen wird der Ort angezeigt (RWG Alzenau/Kahl = 2221). Leer = keine Hervorhebung.', 'Darstellung auf der Webseite'],
+
+        'link_senior_mannschaft' => ['Aktive: Mannschaftsname', 'text', 'RWG Alzenau/Kahl', 'Name der Mannschaft im Link zur liga-db.de-Seite. Die Liga stammt automatisch aus saisonLigaId oben.', $linkSection],
+        'link_senior_url'        => ['Aktive: Link überschreiben (optional)', 'url', '', 'Leer = automatisch https://liga-db.de/ligen/{saisonLigaId}?mannschaft={Mannschaftsname}. Gesetzt = diese Adresse wird verwendet.', $linkSection],
+        'link_jugend_liga_id'    => ['Jugend: saisonLigaId', 'number', '1268', 'ID der Jugendliga (Adresse bei liga-db.de). Zu Saisonbeginn aktualisieren.', $linkSection],
+        'link_jugend_mannschaft' => ['Jugend: Mannschaftsname', 'text', 'AV Alzenau J', 'Name der Jugendmannschaft im Link zur liga-db.de-Seite.', $linkSection],
+        'link_jugend_url'        => ['Jugend: Link überschreiben (optional)', 'url', '', 'Leer = automatisch aus Jugend-saisonLigaId und Mannschaftsname. Gesetzt = diese Adresse wird verwendet.', $linkSection],
 
         'manual_table' => [
             'Manuelle Tabelle',
@@ -102,14 +109,39 @@ function ava_sanitizeLeagueSettings($input) {
             }
         } elseif ($field[1] === 'date') {
             $clean[$key] = preg_match('/^\d{4}-\d{2}-\d{2}$/', (string) $value) ? (string) $value : '';
+        } elseif ($field[1] === 'url') {
+            $clean[$key] = esc_url_raw(is_scalar($value) ? (string) $value : '');
+        } elseif ($field[1] === 'text') {
+            $text = sanitize_text_field(is_scalar($value) ? (string) $value : '');
+            $clean[$key] = $text !== '' ? $text : $field[2];
         } elseif ($field[1] === 'check') {
             $clean[$key] = $value === '1' ? '1' : '';
         } else {
             $number = absint($value);
-            $clean[$key] = $number > 0 ? (string) $number : ($key === 'saison_liga_id' ? $field[2] : '');
+            $clean[$key] = $number > 0 ? (string) $number : (in_array($key, ['saison_liga_id', 'link_jugend_liga_id'], true) ? $field[2] : '');
         }
     }
     return $clean;
+}
+
+/**
+ * URLs of the liga-db.de pages of the senior and youth team. A manually saved
+ * URL wins; otherwise it is built from league id and team name, so the senior
+ * link follows saisonLigaId automatically from season to season.
+ *
+ * @return array{senior: string, youth: string}
+ */
+function ava_getLigaDbTeamLinks() {
+    $buildTeamUrl = function ($leagueId, $teamName) {
+        return 'https://liga-db.de/ligen/' . absint($leagueId) . '?mannschaft=' . rawurlencode($teamName);
+    };
+
+    return [
+        'senior' => ava_getLeagueOption('link_senior_url')
+            ?: $buildTeamUrl(ava_getLeagueOption('saison_liga_id'), ava_getLeagueOption('link_senior_mannschaft')),
+        'youth'  => ava_getLeagueOption('link_jugend_url')
+            ?: $buildTeamUrl(ava_getLeagueOption('link_jugend_liga_id'), ava_getLeagueOption('link_jugend_mannschaft')),
+    ];
 }
 
 /** Whether league API failures are being simulated for fallback testing. */

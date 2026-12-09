@@ -350,6 +350,7 @@ $renderSponsorLogo = function ($sponsor, $class = 'lg') use ($backgroundStyle) {
   <p class="eyebrow"><?php ava_e('Deine Ringer-Karriere startet hier'); ?></p>
   <h2><?php ava_e('Werde Teil des Teams'); ?></h2>
 
+  <?php $membershipApplicationUrl = ava_getOption('k_antrag_pdf'); ?>
   <div class="grid g3 plans">
     <?php foreach (ava_getPosts('mitgliedschaft') as $plan): ?>
     <?php $benefits = array_filter(array_map('trim', explode("\n", ava_getMeta($plan->ID, 'vorteile')))); ?>
@@ -367,7 +368,7 @@ $renderSponsorLogo = function ($sponsor, $class = 'lg') use ($backgroundStyle) {
         <li><?php ava_e($benefit); ?></li>
         <?php endforeach; ?>
       </ul>
-      <a class="btn ghost" href="#kontakt"><?php echo esc_html(ava_t(ava_getMeta($plan->ID, 'button') ?: 'Anmelden')); ?></a>
+      <a class="btn ghost" href="<?php echo esc_url($membershipApplicationUrl ?: '#kontakt'); ?>"<?php echo $membershipApplicationUrl ? ' target="_blank" rel="noopener"' : ''; ?>><?php echo esc_html(ava_t(ava_getMeta($plan->ID, 'button') ?: 'Anmelden')); ?></a>
     </div>
     <?php endforeach; ?>
   </div>
@@ -413,19 +414,19 @@ $renderSponsorLogo = function ($sponsor, $class = 'lg') use ($backgroundStyle) {
       <p class="intro"><?php echo esc_html(ava_getOption('k_text')); ?></p>
       <dl>
         <div>
-          <dt><?php ava_e('Telefon'); ?></dt>
+          <dt><?php ava_e('Telefon (geschäftlich)'); ?></dt>
           <dd><a href="tel:<?php echo esc_attr(preg_replace('/[^+0-9]/', '', ava_getOption('k_tel'))); ?>"><?php echo esc_html(ava_getOption('k_tel')); ?></a></dd>
         </div>
+        <?php if (ava_getOption('k_tel_training')): ?>
+        <div>
+          <dt><?php ava_e('Telefon (Training)'); ?></dt>
+          <dd><a href="tel:<?php echo esc_attr(preg_replace('/[^+0-9]/', '', ava_getOption('k_tel_training'))); ?>"><?php echo esc_html(ava_getOption('k_tel_training')); ?></a></dd>
+        </div>
+        <?php endif; ?>
         <div>
           <dt><?php ava_e('E-Mail'); ?></dt>
           <dd><a href="mailto:<?php echo esc_attr(ava_getOption('k_mail')); ?>"><?php echo esc_html(ava_getOption('k_mail')); ?></a></dd>
         </div>
-        <?php if (ava_getOption('k_antrag_pdf')): ?>
-        <div>
-          <dt><?php ava_e('Mitgliedschaft'); ?></dt>
-          <dd><a href="<?php echo esc_url(ava_getOption('k_antrag_pdf')); ?>" target="_blank" rel="noopener"><?php ava_e('Mitgliedsantrag (PDF)'); ?></a></dd>
-        </div>
-        <?php endif; ?>
         <?php
         $socialLinks = [];
         if (ava_getOption('k_insta')) {

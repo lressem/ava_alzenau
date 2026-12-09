@@ -1027,11 +1027,12 @@ h3,
   z-index: 1;
 }
 .crest {
-  width: 44px;
+  width: 120px;
   height: 44px;
   border: 0;
+  border-radius: 0;
   box-shadow: none;
-  background-color: #fff;
+  background-color: transparent;
 }
 .team {
   aspect-ratio: 649/440;

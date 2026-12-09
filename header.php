@@ -10,7 +10,7 @@
 <header>
   <div class="nav">
     <a class="logo" href="<?php echo esc_url(ava_getHomeUrl()); ?>" aria-label="<?php echo esc_attr(ava_t('Startseite')); ?>">
-      <span class="crest" style="background:url(<?php echo esc_url(ava_getOption('club_logo')); ?>) center/cover"></span>
+      <span class="crest" style="background:url(<?php echo esc_url(ava_getOption('club_logo')); ?>) center/contain no-repeat"></span>
       <span><b>AVA</b><small>Athleten-Vereinigung Alzenau 1899 e.V.</small></span>
     </a>
     <nav aria-label="<?php echo esc_attr(ava_t('Hauptnavigation')); ?>">

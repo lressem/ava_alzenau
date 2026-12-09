@@ -396,7 +396,18 @@ $renderSponsorLogo = function ($sponsor, $class = 'lg') use ($backgroundStyle) {
   });
   </script>
 
-  <p class="plans-note"><?php echo esc_html(ava_getOption('plans_note')); ?></p>
+  <?php
+  $houseRulesText = ava_getOption('house_rules_text');
+  $houseRulesUrl  = ava_getOption('house_rules_pdf');
+  $plansNote      = ava_getOption('plans_note');
+  if ($houseRulesUrl) {
+      $houseRulesLink = '<a class="chronicle-link" href="' . esc_url($houseRulesUrl) . '" target="_blank" rel="noopener">' . esc_html($houseRulesText) . '</a>';
+      $plansNoteHtml  = sprintf(esc_html($plansNote), $houseRulesLink);
+  } else {
+      $plansNoteHtml  = esc_html(sprintf($plansNote, $houseRulesText));
+  }
+  ?>
+  <p class="plans-note"><?php echo $plansNoteHtml; ?></p>
 
   <div class="card probe">
     <div>

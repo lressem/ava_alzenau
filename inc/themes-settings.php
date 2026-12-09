@@ -65,7 +65,9 @@ function ava_getThemeSettingFields() {
         'team_img' => ['Teamfoto', 'media', '', 'Verein'],
 
         // --- Mitmachen ---
-        'plans_note'   => ['Fußnote Mitgliedschaften', 'text', '* Bedingungen siehe Hallenordnung.', 'Mitmachen'],
+        'plans_note'   => ['Fußnote Mitgliedschaften (%s = Link zur Hallenordnung)', 'text', '* Bedingungen siehe %s.', 'Mitmachen'],
+        'house_rules_text' => ['Linktext Hallenordnung', 'text', 'Hallenordnung', 'Mitmachen'],
+        'house_rules_pdf'  => ['Hallenordnung (PDF)', 'media', '', 'Mitmachen'],
         'probe_titel'  => ['Probetraining Überschrift', 'text', 'Noch unsicher? Komm zum Probetraining!', 'Mitmachen'],
         'probe_text'   => ['Probetraining Text', 'textarea', 'Egal welches Alter, ob Junge oder Mädchen, absoluter Anfänger oder Wiedereinsteiger. Vereinbare jetzt dein unverbindliches Probetraining.', 'Mitmachen'],
 

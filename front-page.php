@@ -346,6 +346,10 @@ $renderSponsorLogo = function ($sponsor, $class = 'lg') use ($backgroundStyle) {
        style="<?php echo $backgroundStyle($teamImage); ?>"></div>
 </div></section>
 
+<div class="wrap beside-mat-link">
+  <h2><a href="<?php echo esc_url(ava_getBesideMatPageUrl()); ?>"><?php ava_e('Neben der Matte'); ?></a></h2>
+</div>
+
 <section id="mitmachen"><div class="wrap">
   <p class="eyebrow"><?php ava_e('Deine Ringer-Karriere startet hier'); ?></p>
   <h2><?php ava_e('Werde Teil des Teams'); ?></h2>

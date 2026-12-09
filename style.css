@@ -1262,3 +1262,10 @@ h3,
 .entry .wp-block-media-text__media img {
   border-radius: 12px;
 }
+
+.beside-mat-link a {
+  color: inherit;
+}
+.beside-mat-link a:hover {
+  color: var(--gold);
+}

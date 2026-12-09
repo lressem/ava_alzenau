@@ -218,6 +218,7 @@ $renderSponsorLogo = function ($sponsor, $class = 'lg') use ($backgroundStyle) {
     matchPhotoCardHeight();
   })();
   </script>
+  <script>
   // Next match: both team names get the same font size, small enough that the longer name fits on one line.
   (function () {
     var minFontSize = 12;
